@@ -1,0 +1,402 @@
+/* --- Design Tokens --- */
+:root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --muted: #888888;
+    --edge: #222222;
+    --accent: #ffffff;
+    --serif: 'Georgia', serif;
+    --sans: 'Inter', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Base Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.8; /* Increased for readability */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+main {
+    max-width: 900px; /* Optimal reading width */
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+section {
+    margin-bottom: 80px;
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-family: var(--sans);
+    color: var(--muted);
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-style: italic;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+}
+
+p {
+    margin-bottom: 1.5rem;
+    color: #cccccc;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+strong {
+    color: var(--fg);
+    font-weight: 600;
+}
+
+/* --- Header & Navigation --- */
+header {
+    padding: 40px 8%;
+    border-bottom: 1px solid var(--edge);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    justify-content: flex-end;
+}
+
+nav a {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    opacity: 1;
+    letter-spacing: 3px;
+}
+
+/* --- Images & Figures --- */
+figure {
+    margin: 40px 0;
+    width: 100%;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    filter: grayscale(1%);
+    transition: var(--transition);
+    border: 1px solid var(--edge);
+    padding: 10px;
+}
+
+img:hover {
+    filter: grayscale(0%);
+    border-color: var(--muted);
+}
+
+figcaption {
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+/* --- Interactive Elements (Details/Lists) --- */
+details {
+    background: #0a0a0a;
+    border: 1px solid var(--edge);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+details[open] {
+    background: #111111;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: 1.5rem;
+}
+
+li {
+    margin-bottom: 10px;
+    color: #cccccc;
+}
+
+/* --- Blockquotes & Asides --- */
+blockquote {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-style: italic;
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid var(--edge);
+    border-bottom: 1px solid var(--edge);
+    margin: 60px 0;
+}
+
+aside.widget {
+    margin-top: 100px;
+    padding-top: 40px;
+    border-top: 1px solid var(--edge);
+}
+
+/* --- Special Section: OUM Internship List --- */
+section ul li strong {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: var(--fg);
+}
+
+/* --- Footer --- */
+footer {
+    padding: 80px 5%;
+    border-top: 1px solid var(--edge);
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+footer nav {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center; 
+    text-align: center;     
+    padding: 40px 8%;      
+    border-top: 1px solid var(--edge); 
+}
+
+footer img {
+    height: 24px;
+    width: auto;
+    padding: 0;
+    border: none;
+    opacity: 0.4;
+}
+
+footer img:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+/* --- Menu Page Specifics (Compatibility) --- */
+.site-navigation a {
+    border-bottom: 1px solid var(--edge);
+    padding: 30px 0;
+}
+
+.nav-number {
+    font-family: var(--sans);
+    color: var(--muted);
+}
+
+.nav-text {
+    font-family: var(--serif);
+    font-style: italic;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    main {
+        padding: 40px 20px;
+    }
+
+    aside {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+    border-left: 1px solid var(--edge); /* Creates a vertical line separating sidebar from main content */
+}
+
+.widget h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 5px;
+}
+
+.widget ul {
+    list-style: none;
+    padding: 0;
+}
+
+.widget li {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: var(--fg);
+}
+/* General Setup */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fdfdfd;
+    color: #222;
+}
+
+header, footer {
+    text-align: center;
+    padding: 2em;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+}
+
+/* Gallery Header */
+.gallery-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* The Table Layout */
+.gallery-table-wrapper {
+    display: flex;
+    justify-content: center; /* Centers the table */
+    padding: 0 20px;
+}
+
+.photo-table {
+    border-collapse: separate;
+    border-spacing: 25px; /* Adds clean gaps between photos */
+}
+
+.photo-table td {
+    background: white;
+    padding: 15px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Medium Sizing for Images */
+.photo-table img {
+    width: 350px;       /* Defined as "Medium" width */
+    height: 350px;      /* Square crops look very balanced in tables */
+    object-fit: cover;  /* Keeps the photo from looking stretched */
+    display: block;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #666;
+}
+
+/* Video Section Styling */
+.video-container {
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.video-player-box {
+    background: #000;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+video {
+    width: 100%;       /* Resizes to fit the medium article container */
+    max-width: 750px;  /* Keeps video "Medium-Large" */
+    height: auto;
+    display: block;
+}
+
+.video-player-box figcaption {
+    color: #fff;
+    padding: 10px 0;
+}
+
+footer {
+    border-top: 1px solid #eee;
+    margin-top: 50px;
+    color: #aaa;
+}
+}
